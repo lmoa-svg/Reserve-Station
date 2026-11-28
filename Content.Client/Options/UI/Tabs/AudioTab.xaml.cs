@@ -68,10 +68,12 @@ public sealed partial class AudioTab : Control
             SliderVolumeInterface,
             scale: ContentAudioSystem.InterfaceMultiplier);
 
-        Control.AddOptionPercentSlider(
-            GoobCVars.VoiceChatVolume,
-            SliderVolumeVoiceChat,
-            0, 2); // Goobstation - Voice chat
+        // Reserve start: comment out voice chat volume
+        // Control.AddOptionPercentSlider(
+        //     GoobCVars.VoiceChatVolume,
+        //     SliderVolumeVoiceChat,
+        //     0, 2); // Goobstation - Voice chat
+        // Reserve end
 
         // Reserve Station: WWDP port, Bark settings
         Control.AddOptionPercentSlider(
