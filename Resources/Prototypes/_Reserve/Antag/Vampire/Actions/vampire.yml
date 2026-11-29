@@ -173,9 +173,9 @@
     - type: RetractableItemAction
       spawnedPrototype: VampiricClawsItem
       summonSounds:
-        path: /Audio/_Reserve/Effects/vampire/exit_blood.ogg
+        collection: VampireExitBlood
       retractSounds:
-        path: /Audio/_Reserve/Effects/vampire/exit_blood.ogg
+        collection: VampireExitBlood
     - type: VampireAction
       bloodToUnlock: 150
       bloodCost: 30
