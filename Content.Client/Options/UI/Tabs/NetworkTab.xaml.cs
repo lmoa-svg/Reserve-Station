@@ -93,6 +93,7 @@ namespace Content.Client.Options.UI.Tabs
             NetPvsEntrySlider.Value = CVars.NetPVSEntityEnterBudget.DefaultValue;
             NetPvsLeaveSlider.Value = CVars.NetPVSEntityExitBudget.DefaultValue;
             NetInterpRatioSlider.Value = CVars.NetBufferSize.DefaultValue + _stateMan.MinBufferSize;
+            NetPredictCheckbox.Pressed = CVars.NetPredict.DefaultValue; // Reserve: reset NetPredict
 
             UpdateChanges();
         }

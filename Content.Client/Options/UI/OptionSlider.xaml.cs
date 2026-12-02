@@ -21,4 +21,22 @@ public sealed partial class OptionSlider : Control
         get => NameLabel.Text;
         set => NameLabel.Text = value;
     }
+
+    // Reserve start: forward tooltip to slider
+    public new string? ToolTip
+    {
+        get => base.ToolTip;
+        set
+        {
+            base.ToolTip = value;
+            Slider.ToolTip = value;
+        }
+    }
+
+    protected override void EnteredTree()
+    {
+        base.EnteredTree();
+        Slider.ToolTip ??= base.ToolTip;
+    }
+    // Reserve end
 }

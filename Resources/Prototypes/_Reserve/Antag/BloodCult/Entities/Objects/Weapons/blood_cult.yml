@@ -5,6 +5,15 @@
   components:
   - type: CultItem
   - type: RuneDrawer
+  - type: Clothing
+    quickEquip: false
+  - type: ActivatableUI
+    key: enum.RuneDrawerBuiKey.Key
+    inHandsOnly: true
+  - type: ActivatableUiUserWhitelist
+    whitelist:
+      components:
+      - BloodCultist
   - type: UserInterface
     interfaces:
       enum.RuneDrawerBuiKey.Key:

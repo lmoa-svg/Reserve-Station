@@ -44,6 +44,8 @@ public sealed partial class ViewconeOverlaySystem : EntitySystem
     private bool _active;
     private bool _disabled;
 
+    public bool Active => _active && !_disabled;
+
     public override void Initialize()
     {
         base.Initialize();
@@ -77,6 +79,9 @@ public sealed partial class ViewconeOverlaySystem : EntitySystem
     public override void FrameUpdate(float frameTime)
     {
         base.FrameUpdate(frameTime);
+
+        if (_disabled || !_active)
+            return;
 
         var enumerator = AllEntityQuery<LerpingEyeComponent, EyeComponent, ViewconeComponent, TransformComponent>();
         while (enumerator.MoveNext(out var uid, out _, out var eye, out var viewcone, out var xform))
@@ -243,6 +248,9 @@ public sealed partial class ViewconeOverlaySystem : EntitySystem
 
     private void OnShowPopupAttempt(Entity<ViewconeComponent> ent, ref ShowPopupAttemptEvent args)
     {
+        if (_disabled || !_active)
+            return;
+
         args.Cancelled |= !IsVisible(ent, args.ViewerPos, args.WorldPos);
     }
 
